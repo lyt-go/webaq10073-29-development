@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./chunk-trials/trials.css">
   </head>
   <body>
-    <nav><a href="./">返回打包审计台</a><a href="./audit-lab.html">产物取证与预算复核</a></nav>
+    <nav><a href="./">返回打包审计台</a><a href="./audit-lab.html">产物取证与预算复核</a><a href="#batch-section">批次办理</a></nav>
     <main>
       <h1>分包方案实测</h1>
       <section aria-labelledby="run-title">
@@ -43,7 +43,54 @@
         <p id="acceptance-status" role="status"></p>
         <button id="export" type="button" disabled>下载试测回执</button>
       </section>
+
+      <section id="batch-section" class="batch-section" aria-labelledby="batch-title" data-testid="batch-section">
+        <h2 id="batch-title">批次办理：分段体积报告 + 校验制品摘要</h2>
+        <p class="batch-intro">
+          把「分段体积报告（table）」与「校验制品摘要（digest）」按完整复核模式作为<strong>一批</strong>提交：
+          先完成报告的八条分段体积读数，再做完整范围摘要；同一标签内同一版的两段登记资料各最多实际请求一次，
+          摘要步骤只额外请求摘要脚本 <code>checksum.js</code>，两段登记资料不会重传。批次签发逐项对应当次已完成的两项试测。
+        </p>
+        <div class="batch-controls">
+          <label class="batch-field">当前值班人
+            <input id="batch-operator-input" data-testid="operator-input" list="batch-operator-list" value="原班值班员" autocomplete="off" maxlength="40">
+            <datalist id="batch-operator-list">
+              <option value="原班值班员"></option>
+              <option value="另一位值班人"></option>
+              <option value="接手人"></option>
+            </datalist>
+          </label>
+          <label class="batch-field">切换值班人
+            <select id="batch-operator-select" data-testid="operator-select">
+              <option value="原班值班员">原班值班员</option>
+              <option value="另一位值班人">另一位值班人</option>
+              <option value="接手人">接手人</option>
+            </select>
+          </label>
+          <button id="batch-create-btn" type="button" data-testid="batch-create" class="btn-primary">按完整模式提交一批（报告 + 摘要）</button>
+          <p id="batch-create-status" class="batch-status" role="status" data-testid="batch-create-status"></p>
+        </div>
+        <p id="batch-action-status" class="batch-action-status" role="status" data-testid="batch-action-status"></p>
+
+        <div class="batch-layout">
+          <div class="batch-list-col">
+            <h3>批次列表</h3>
+            <ul id="batch-list" data-testid="batch-list"></ul>
+          </div>
+          <div class="batch-workspace-col">
+            <div id="batch-workspace" data-testid="batch-workspace"></div>
+          </div>
+        </div>
+
+        <div id="batch-query-bar" class="batch-query-bar" role="tablist" aria-label="批次记录分类查询">
+          <button type="button" role="tab" id="query-tab-todos" class="query-tab is-active" data-query="todos" data-testid="query-tab-todos" aria-selected="true">待办</button>
+          <button type="button" role="tab" id="query-tab-withdrawals" class="query-tab" data-query="withdrawals" data-testid="query-tab-withdrawals" aria-selected="false">撤回</button>
+          <button type="button" role="tab" id="query-tab-signings" class="query-tab" data-query="signings" data-testid="query-tab-signings" aria-selected="false">有效签发</button>
+        </div>
+        <div id="batch-query-panel" class="batch-query-panel" role="tabpanel" data-testid="query-panel"></div>
+      </section>
     </main>
     <script type="module" src="./chunk-trials/main.js"></script>
+    <script type="module" src="./chunk-trials/batch-page.js"></script>
   </body>
 </html>
